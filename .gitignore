@@ -9,3 +9,6 @@
 .quarto
 *.html
 *_files
+# Data files
+data/*.csv
+!data/README.md
