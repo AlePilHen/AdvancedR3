@@ -12,3 +12,4 @@
 # Data files
 data/*.csv
 !data/README.md
+_targets/meta/meta
