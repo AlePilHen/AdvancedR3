@@ -8,6 +8,8 @@ BugReports: https://github.com/AlePilHen/AdvancedR3/issues
 Imports: 
     fs,
     here,
+    readr,
+    tarchetypes,
     targets
 Suggests: 
     styler,
