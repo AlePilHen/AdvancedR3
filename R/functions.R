@@ -39,3 +39,34 @@ create_plot_counts <- function(data) {
       legend.position = "bottom"
     )
 }
+
+#' Title
+#'
+#' @param data
+#' @param model
+#'
+#' @returns "Tidy tibble with model results"
+fit_model <- function(data, model){
+
+  subsetted_data <- data |>
+    dplyr::select(all.vars(model))
+
+  transformed_data <- subsetted_data |>
+    dplyr::mutate(
+      dplyr::across(tidyselect::where(is.numeric), \(x) as.vector(scale(x)))
+    )
+
+  fitted_model <- stats::glm(
+    formula = model,
+    data = transformed_data,
+    family = binomial(link = logit)
+  )
+
+  fitted_model |>
+    broom::tidy(exponentiate = TRUE) |>
+    mutate(
+      model = deparse(model, width.cutoff = 200),
+      .before = tidyselect::everything()
+    )
+
+}
