@@ -43,3 +43,16 @@ create_table_descriptive_stats <- function(data) {
 
 create_table_descriptive_stats(targets::tar_read(cv_risk))
 ```
+
+## Making a figure
+
+```{r}
+cv_risk |>
+  select(where(is.logical)) |>
+  pivot_longer(everything(), names_to = "Variable") |>
+  ggplot(aes(x = value, fill = value)) +
+  geom_bar() +
+  scale_fill_brewer() +
+  theme_minimal() +
+  facet_wrap(~Variable)
+```
