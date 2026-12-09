@@ -25,3 +25,14 @@ cv_risk <- tar_read(cv_risk)
 tar_read(table_descriptive_stats) |>
   knitr::kable()
 ```
+
+## Results basic counts plot
+
+```{r}
+#| label: fig-basic-plot
+#| fig-cap: "Basic counts plot"
+
+tar_read(figure_plot_count) 
+  
+```
+

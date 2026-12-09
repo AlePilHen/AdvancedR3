@@ -2,6 +2,9 @@ name|type|data|command|depend|seed|path|time|size|bytes|format|repository|iterat
 data_file|stem|81c48b66a2c359af|60a2c80039c2d770|2c530c1562a7fbd1|-679625259|data/cv-risk.csv|t20787.4022205439s|s55348b|55348|file|local|vector|||0.02|pakke 'tibble' blev bygget under R version 4.6.2|
 cv_risk|stem|9078212f54e3cce3|7c422b644919eedf|6f4ac9583042cd7c|1068222765||t20795.5456079285s|s15500b|15500|rds|local|vector|||0.28||
 create_table_descriptive_stats_pretty|function|68aec9360244e6d4
-report|stem|de3e9f0a78287834|6575ad714a343341|5913b9e20a79c524|787668912|docs/report.html*docs/report.qmd|t20796.3655825945s|s22722b|22722|file|local|vector|||4.83|pakke 'quarto' blev bygget under R version 4.6.2|
-create_table_descriptive_stats|function|68aec9360244e6d4
 table_descriptive_stats|stem|381efaa99dd4581e|ccf11ef3a393cfb8|136b970010c779fc|1291134815||t20796.3683744478s|s399b|399|rds|local|vector|||0.1||
+plot_count|stem|533bf8ed4a667891|e55826817b5e1902|699a93ef819da451|-767963216||t20796.3901435167s|s289399b|289399|rds|local|vector|||0.55||
+figure_plot_count|stem|533bf8ed4a667891|e55826817b5e1902|699a93ef819da451|592142146||t20796.391745374s|s289399b|289399|rds|local|vector|||0.54||
+report|stem|4dbde3eb947e8a7a|b32514c2175ac8b7|f5513fddd492a4d1|787668912|docs/report.html*docs/report.qmd|t20796.3922416319s|s24038b|24038|file|local|vector|||6.27|pakke 'quarto' blev bygget under R version 4.6.2|
+create_plot_counts|function|fa7953a47d6b3446
+create_table_descriptive_stats|function|68aec9360244e6d4
