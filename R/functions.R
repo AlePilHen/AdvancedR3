@@ -16,3 +16,26 @@ create_table_descriptive_stats <- function(data) {
       Variable = name
     )
 }
+
+
+#' create_boolean_stat_figure
+#'
+#' @param data
+#'
+#' @returns "A ggplot object"
+create_plot_counts <- function(data) {
+  data |>
+    dplyr::select(tidyselect::where(is.logical)) |>
+    tidyr::pivot_longer(tidyselect::everything(), names_to = "Variable") |>
+    ggplot2::ggplot(aes(x = value, fill = value)) +
+    ggplot2::geom_bar(width = 0.8) +
+    ggplot2::scale_fill_brewer() +
+    ggplot2::theme_minimal() +
+    ggplot2::facet_wrap(~Variable, nrow = 2, ncol = 4) +
+    ggplot2::theme(
+      axis.title.x = element_blank(),
+      axis.text.x = element_blank(),
+      legend.title = element_blank(),
+      legend.position = "bottom"
+    )
+}
