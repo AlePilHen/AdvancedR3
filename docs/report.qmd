@@ -32,7 +32,18 @@ tar_read(table_descriptive_stats) |>
 #| label: fig-basic-plot
 #| fig-cap: "Basic counts plot"
 
-tar_read(figure_plot_count) 
-  
+tar_read(figure_plot_count)
 ```
 
+## Model results
+```{r}
+#| label: tbl-model-results
+#| tbl-cap: "Results of logistic models"
+
+tar_read(model_results) |>
+  dplyr::mutate(
+    dplyr::across(tidyselect::where(is.numeric), \(num) round(num, 3)),
+    model = stringr::str_replace(model, "age \\+ gender \\+ smoking \\+ alcohol_use", "covariates")
+  ) |>
+  knitr::kable()
+```

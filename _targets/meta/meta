@@ -5,6 +5,9 @@ create_table_descriptive_stats_pretty|function|68aec9360244e6d4
 table_descriptive_stats|stem|381efaa99dd4581e|ccf11ef3a393cfb8|136b970010c779fc|1291134815||t20796.3683744478s|s399b|399|rds|local|vector|||0.1||
 plot_count|stem|533bf8ed4a667891|e55826817b5e1902|699a93ef819da451|-767963216||t20796.3901435167s|s289399b|289399|rds|local|vector|||0.55||
 figure_plot_count|stem|533bf8ed4a667891|e55826817b5e1902|699a93ef819da451|592142146||t20796.391745374s|s289399b|289399|rds|local|vector|||0.54||
-report|stem|4dbde3eb947e8a7a|b32514c2175ac8b7|f5513fddd492a4d1|787668912|docs/report.html*docs/report.qmd|t20796.3922416319s|s24038b|24038|file|local|vector|||6.27|pakke 'quarto' blev bygget under R version 4.6.2|
+model_results|stem|51849286f38daa3f|853756ae3c7528ef|c0e8f4ec96290f87|-1523611067||t20796.5939604564s|s1475b|1475|rds|local|vector|||0.35||
 create_plot_counts|function|fa7953a47d6b3446
+fit_model|function|7c6a106f03c6698d
 create_table_descriptive_stats|function|68aec9360244e6d4
+fit_all_models|function|d529f6fba9d86762
+report|stem|444d289a65d6b48f|cff3b7b3b274d0c0|a65fe6b730c785b1|787668912|docs/report.html*docs/report.qmd|t20796.6024533786s|s37263b|37263|file|local|vector|||6.22|pakke 'quarto' blev bygget under R version 4.6.2|

@@ -63,7 +63,7 @@ fit_model <- function(data, model) {
 
   fitted_model |>
     broom::tidy(exponentiate = TRUE) |>
-    mutate(
+    dplyr::mutate(
       model = deparse(model, width.cutoff = 200),
       .before = tidyselect::everything()
     )
@@ -86,6 +86,6 @@ fit_all_models <- function(data) {
     outcome_any_cv_event ~ score2_10y + age + gender + smoking + alcohol_use,
     outcome_any_cv_event ~ ascvd_pce_10y + age + gender + smoking + alcohol_use
   ) |>
-    purrr::map(\(model) fit_model(cv_risk, model)) |>
+    purrr::map(\(model) fit_model(data, model)) |>
     purrr::list_rbind()
 }
