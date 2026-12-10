@@ -87,5 +87,18 @@ fit_all_models <- function(data) {
     outcome_any_cv_event ~ ascvd_pce_10y + age + gender + smoking + alcohol_use
   ) |>
     purrr::map(\(model) fit_model(data, model)) |>
-    purrr::list_rbind()
+    purrr::list_rbind() |>
+    dplyr::mutate(
+      outcome = stringr::word(model, 1, 1),
+      predictor = stringr::word(model, 3, 3),
+      covariates = stringr::str_detect(model, "age"),
+      .before = tidyselect::everything()
+    ) |>
+    dplyr::mutate(
+      dplyr::across(tidyselect::where(is.numeric), \(num) round(num, 3))
+    ) |>
+    dplyr::filter(
+      term %in% c("score2_10y", "ascvd_pce_10y")
+    ) |>
+    dplyr::select(outcome, predictor, covariates, term, estimate, std.error, p.value)
 }

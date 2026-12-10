@@ -168,3 +168,19 @@ fit_all_models <- function(data) {
     purrr::list_rbind()
 }
 ```
+
+## Extracting info from formula
+
+```{r}
+tar_read(model_results) |>
+  dplyr::mutate(
+    outcome = stringr::word(model, 1, 1),
+    predictor = stringr::word(model, 3, 3),
+    covariates = str_detect(model, "age"),
+    .before = tidyselect::everything()
+  ) |>
+  dplyr::select(outcome, predictor, covariates, term, estimate, std.error, p.value) |>
+  dplyr::filter(
+    term %in% c("score2_10y", "ascvd_pce_10y")
+  )
+```
